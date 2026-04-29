@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your online shopping Destination</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="showPage('homepage')">Anihub</a>
+
+
+        <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Search for products...">
+            <button onclick="searchProducts()">🔍</button>
+        </div>
+
+        <div class="nav-actions">
+            <a href="#" class="nav-btn" onclick="showPage('accountPage')">👤Account</a>
+            <a href="#" class="nav-btn" onclick="showPage('cartPage')" >🛒Cart(<span id="cart-count">0</span>)</a>
+            <a href="#" class="nav-btn" onclick="showPage('ordersListPage')">📦Orders</a>
+             
+
+        </div>
+
+        <button class ="mobile-menu-btn"
+         onclick="toggleSidebar() ">
+            ☰
+        </button>
+
+        </div>
+    </div>  
+    </header>
+
+    <div class ="sidebar-overlay"  onclick="toggleSidebar()">
+
+    </div>
+
+    <div class="sidebar">
+        <button class ="close-sidebar"onclick="toggleSidebar()">
+            ❌
+        </button>
+
+        <ul class="sidebar-menu">
+            <li><a href="#" onclick="showPage('account');toggleSidebar()">👤Account </a></li>
+            <li><a href="#" onclick="showPage('cart'); toggleSidebar()">🛒Cart</a></li>
+            <li><a href="#" onclick="showPage('orders');toggleSidebar()">📦Orders</a></li>
+
+
+        </ul>
+
+
+    </div>
+
+     <main class="main-content">
+        <div id="homepage" class="page active">
+            <section class = "hero">
+                <div class ="hero-content">
+                    <h1>welcome to Anihub </h1>
+                    <p>
+                      Discover a world of anime merchandise at Anihub! From action figures and plushies to clothing and accessories, 
+                      we have everything you need to show off your love for your favorite 
+                      anime series. Shop now and find the perfect items to complete your collection!
+                    </p>
+                    <a href="#categories" class="hero-btn">Shop Now</a>
+                </div>
+        </section>
+
+        <section class="categories" id="categories">
+            <div class ="container">
+                <h2>
+                    shop by category
+                </h2>
+                <div class="category-grid" id="categoryGrid">
+
+                  <!--category will be populated here -->
+
+                </div>
+            </div>  
+         </section>
+         
+       </div>
+       
+       
+       <div id="categoryPage" class="page hidden">
+        <div class="container">
+            <h1 id="categoryTitle">
+                products
+            </h1>
+            <div class="filter-section">
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label for="soryBy">sortBy:</label>
+                        <select id="sortBy"
+                         onchange="applyFilters()">
+                            <option value="default">Relevance</
+                                option>
+                            <option value="price-low">Price: Low to High</
+                                option>
+                            <option value="price-high">Price: High to Low</
+                                option>
+                            <option value="rating">Rating</option>
+
+                        </select>
+                    </div>
+
+
+                    <div class="filter-group">
+                        <label for="priceRange">Max Price:</label>
+                        <input type="range" id="priceRange" min="0" 
+                        max="10000" value="10000"
+                        onchange="applyFilters()">
+                        <span>  
+                            <span id="priceValue">10000</span>
+
+                        </span>
+
+
+                    
+
+
+                    </div>
+
+                    <div class ="filter-group">
+                        <label for="barandfilter">Brand:</label>
+                        <select id="brandFilter"
+                         onchange="applyFilters()">
+                            <option value="">All Brands</option>
+                        </select>    
+                    </div>   
+
+                    </div>
+
+                </div>
+
+            <div class="product-grid" id="productGrid">
+
+
+            </div>
+
+
+                <!-- products will be populated here -->
+            </div>
+        </div>
+
+       </div>
+
+<div id="productPage" class="page hidden">
+    <div class="container">
+        <div class="product-detail" 
+        id="productDetail">
+
+        </div>
+    </div>   
+
+</div>
+
+<div id="cartPage" class="page hidden">
+    <div class="container">
+        <h1>Your Cart</h1>
+        <div id="cartItems">
+
+        </div>
+        <div class="cart-summary"
+        id="cartSummary">
+        </div>
+
+    </div>
+</div>
+
+<div id="ordersPage" class ="page hidden">
+    <div class="container">
+        <h1>place order </h1>
+        <div id="orderSteps">
+
+        </div>
+
+    </div>
+
+</div>
+
+<div id="ordersListPage" class="page hidden">
+    <div class="container">
+        <h1> My orders</h1>
+        <div id="ordersList">
+
+        </div>
+    </div>
+</div>
+
+<div id="accountPage" class="page hidden"> 
+    <div class="container">
+        <h1>My Account</h1>
+        <div class="order-form">
+            <h2>Personal Information</h2>
+            <div class="form-group">
+                <label for="userName">Name:</label>
+                <input type="text" id="userName" placeholder=" Enter Your Name">
+            </div>
+            <div class="form-group">
+                <label for="userEmail">Email:</label>
+                <input type="Email" id="userEmail" placeholder=" Enter Your Email">
+            </div>
+
+
+
+            <div class="form-group">
+                <label for="userAddress">Address:</label>
+                <textarea type="text" id="userAddress" placeholder=" Enter Your Address"></textarea>
+            </div>
+
+
+            
+            <div class="form-group">
+                <label for="userPhone">Phone:</label>
+                <input type="tel" id="userPhone" placeholder="Enter Your phone number">
+            </div>
+            <button class="btn-primary" onclick="saveUserInfo()">Save Information</button>
+        </div>  
+
+    </div>
+</div>
+
+</main>
+
+<footer class ="footer">
+    <div class="container">
+        <div class="footer-content">
+    <div class="footer-section">
+        <h3>Anihub</h3>
+        <p>Your trusted online shopping destination for quality products and affordable prices.</p>
+    </div>
+
+    <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+            <li><a href="#" onclick="showPage('homepage')">Home</a></li>
+            <li><a href="#" onclick="showPage('accountPage')">Account</a></li>
+            <li><a href="#" onclick="showPage('cartPage')">Cart</a></li>
+            <li><a href="#" onclick="showPage('ordersPage')">Orders</a></li>
+        </ul>
+    </div>
+
+    <div class="footer-section">
+        <h4>Customer Service</h4>
+        <ul>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Return Policy</a></li>
+            <li><a href="#">Shipping Information</a></li>
+        </ul>
+    </div>
+
+    <div class="footer-section">
+        <h4>Follow Us</h4>
+        <div class="social-links">
+            <a href="#">Facebook</a>
+            <a href="#">Twitter</a>
+            <a href="#">Instagram</a>
+        </div>
+    </div>
+</div>
+
+<div class="footer-bottom">
+    <p>&copy; 2024 Anihub. All rights reserved.</p>
+</div>
+
+    </div>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
