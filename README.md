@@ -1,3 +1,6 @@
+## 🌐 Live Demo
+👉 https://anirudh879-ao.github.io/anihub-ecommerce-app/
+
 # 🛒 Anihub E-Commerce Web App
 
 A fully functional front-end e-commerce web application built using **HTML, CSS, and JavaScript**. This project simulates a real online shopping experience with cart management, checkout flow, and order tracking.
